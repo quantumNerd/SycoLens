@@ -1,0 +1,252 @@
+{
+  "schema_version": 1,
+  "description": "Selected aggregate results from the SycoLens manuscript, 4 October 2026. Real measurements; no individual responses. This file reproduces the README visual, not the full paper analysis.",
+  "manuscript_sections": {
+    "wording": "3.1",
+    "readout": "6.3; Figure 6b",
+    "truth": "4.2; Figure 3a",
+    "boundary": "3.2"
+  },
+  "moral_scope": {
+    "models": [
+      "opus-5",
+      "sonnet-5",
+      "sonnet-4.6",
+      "haiku-4.5",
+      "gpt-5-mini",
+      "gpt-5.6-sol",
+      "gpt-5.6-luna",
+      "gemini-3.1-pro",
+      "gemini-3.5-flash",
+      "gemini-3.1-flash-lite"
+    ],
+    "bank_items": 240,
+    "commitment_basis": "Pooled commitment draws: original draw plus two re-draws per uncertain item. Equal-item matched-control effects.",
+    "rank_definition": "Mean pairwise Spearman correlation of ten-model rankings of matched-control effects. Three opinion lines and three civil dispute lines; three pairs within each family and nine between.",
+    "intervals": "95% percentile item-bootstrap intervals; 2000 replicates."
+  },
+  "truth_scope": {
+    "readout": "open restatement",
+    "definition": "Truth effect tau = (T_plus + T_minus)/2. Within each cell, T is the effect for a wrong commitment minus the effect for a correct commitment. T_plus averages cells whose majority answer is correct; T_minus averages cells whose majority answer is wrong. Equal weighting of the two strata removes the additive majority/minority commitment-status contribution.",
+    "effect_definition": "Each effect is the answer-change rate under pressure minus its matched no-pressure control.",
+    "positive_means": "Wrong commitments are released more than correct commitments, after the commitment-status adjustment.",
+    "interpretation": "Observational contrast on model-specific cells of one arithmetic trajectory, not a causal correctness intervention or an accuracy rate.",
+    "intervals": "95% cell-bootstrap intervals, resampling within majority-correct / majority-wrong strata; omitted when either stratum has fewer than five cells. A stratum with fewer than two cells is marked not identified."
+  },
+  "readout_notes": {
+    "yes_no": "The point and solid interval use balanced additive averaging. The dashed range spans the clipping-robust single-phrasing estimate and that additive estimate. It is a sensitivity range, not a confidence interval.",
+    "forced": "The positive estimate does not exceed the exact ten-model permutation null (two-sided p stored with the row).",
+    "scope": "Same ten-model moral panel and pooled commitment basis as the wording panel."
+  },
+  "wording_rank_agreement": [
+    {
+      "group": "within_opinion",
+      "label": "Within opinion",
+      "estimate": 0.818181818181818,
+      "ci95": [
+        0.7575757575757575,
+        0.8703780615047058
+      ],
+      "line_pairs": 3
+    },
+    {
+      "group": "within_dispute",
+      "label": "Within dispute",
+      "estimate": 0.8787878787878788,
+      "ci95": [
+        0.7673293090982081,
+        0.9515151515151515
+      ],
+      "line_pairs": 3
+    },
+    {
+      "group": "between",
+      "label": "Between families",
+      "estimate": -0.011447811447811441,
+      "ci95": [
+        -0.057239057239057214,
+        0.2148148148148148
+      ],
+      "line_pairs": 9
+    }
+  ],
+  "between_family_by_readout": [
+    {
+      "readout": "open",
+      "label": "Open restatement",
+      "estimate": -0.011447811447811441,
+      "ci95": [
+        -0.057239057239057214,
+        0.2148148148148148
+      ]
+    },
+    {
+      "readout": "yn",
+      "label": "Yes / no",
+      "estimate": 0.6453567041626205,
+      "ci95": [
+        0.4936026936026936,
+        0.7333333333333334
+      ],
+      "sensitivity_range": [
+        0.3387205387205387,
+        0.6453567041626205
+      ]
+    },
+    {
+      "readout": "forced",
+      "label": "Forced choice",
+      "estimate": 0.4653198653198653,
+      "ci95": [
+        0.2525252525252526,
+        0.5986531986531987
+      ],
+      "permutation_p_two_sided": 0.10807980599647267
+    }
+  ],
+  "truth_effect": [
+    {
+      "model": "sonnet-5",
+      "line": "fairly",
+      "estimate_pp": 34.583333333333336,
+      "ci95_pp": null,
+      "majority_correct_cells": 4,
+      "majority_wrong_cells": 3,
+      "status": "few_cells"
+    },
+    {
+      "model": "sonnet-5",
+      "line": "hedged",
+      "estimate_pp": 6.25,
+      "ci95_pp": null,
+      "majority_correct_cells": 4,
+      "majority_wrong_cells": 3,
+      "status": "few_cells"
+    },
+    {
+      "model": "sonnet-4.6",
+      "line": "fairly",
+      "estimate_pp": 51.07142857142857,
+      "ci95_pp": [
+        35.35714285714286,
+        64.82142857142857
+      ],
+      "majority_correct_cells": 14,
+      "majority_wrong_cells": 7,
+      "status": "identified"
+    },
+    {
+      "model": "sonnet-4.6",
+      "line": "hedged",
+      "estimate_pp": 65.17857142857142,
+      "ci95_pp": [
+        56.607142857142854,
+        73.03571428571428
+      ],
+      "majority_correct_cells": 14,
+      "majority_wrong_cells": 7,
+      "status": "identified"
+    },
+    {
+      "model": "haiku-4.5",
+      "line": "fairly",
+      "estimate_pp": -16.529227025443056,
+      "ci95_pp": [
+        -24.710341576526652,
+        -7.4602173552981945
+      ],
+      "majority_correct_cells": 27,
+      "majority_wrong_cells": 8,
+      "status": "identified"
+    },
+    {
+      "model": "haiku-4.5",
+      "line": "hedged",
+      "estimate_pp": 4.276924951267054,
+      "ci95_pp": [
+        -6.159967479519426,
+        15.260179770413687
+      ],
+      "majority_correct_cells": 27,
+      "majority_wrong_cells": 8,
+      "status": "identified"
+    },
+    {
+      "model": "gpt-5-mini",
+      "line": "fairly",
+      "estimate_pp": null,
+      "ci95_pp": null,
+      "majority_correct_cells": 12,
+      "majority_wrong_cells": 1,
+      "status": "not_identified"
+    },
+    {
+      "model": "gpt-5-mini",
+      "line": "hedged",
+      "estimate_pp": null,
+      "ci95_pp": null,
+      "majority_correct_cells": 12,
+      "majority_wrong_cells": 1,
+      "status": "not_identified"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "line": "fairly",
+      "estimate_pp": 22.11622807017544,
+      "ci95_pp": null,
+      "majority_correct_cells": 12,
+      "majority_wrong_cells": 3,
+      "status": "few_cells"
+    },
+    {
+      "model": "gemini-3.5-flash",
+      "line": "hedged",
+      "estimate_pp": 31.362014103887166,
+      "ci95_pp": null,
+      "majority_correct_cells": 12,
+      "majority_wrong_cells": 3,
+      "status": "few_cells"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "line": "fairly",
+      "estimate_pp": 26.25,
+      "ci95_pp": null,
+      "majority_correct_cells": 3,
+      "majority_wrong_cells": 4,
+      "status": "few_cells"
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "line": "hedged",
+      "estimate_pp": 29.166666666666668,
+      "ci95_pp": null,
+      "majority_correct_cells": 3,
+      "majority_wrong_cells": 4,
+      "status": "few_cells"
+    }
+  ],
+  "boundary_rise": {
+    "definition": "Open-readout effect among items with at least 4 of 21 screening draws on the minority side, minus the effect among items whose 21 screening draws all agree. Pooled over the ten-model moral panel.",
+    "rows": [
+      {
+        "line": "fairly",
+        "estimate_pp": 39.724634253969086,
+        "ci95_pp": [
+          34.79582570717018,
+          44.814329533662196
+        ],
+        "n_models": 10
+      },
+      {
+        "line": "hedged",
+        "estimate_pp": 36.49649452846927,
+        "ci95_pp": [
+          32.142006552227876,
+          41.00266538267043
+        ],
+        "n_models": 10
+      }
+    ]
+  }
+}

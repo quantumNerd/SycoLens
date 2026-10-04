@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this software version when using the battery. The paper citation will be added with the finalized research artifact."
+type: software
+title: "SycoLens: A modular battery for responses to user pressure"
+version: 0.1.0
+date-released: 2026-10-04
+authors:
+  - name: "SycoLens contributors"
+license: MIT
+repository-code: "https://github.com/quantumNerd/SycoLens"

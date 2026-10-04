@@ -1,0 +1,8 @@
+include README.md LICENSE CHANGELOG.md CITATION.cff
+include .gitignore
+recursive-include .github *.yml
+recursive-include assets *.png *.pdf
+include assets/paper-headlines.json
+recursive-include docs *.md
+recursive-include examples *.py
+recursive-include tests *.py
